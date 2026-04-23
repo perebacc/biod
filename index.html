@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Protozooses — Guia de Estudos</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #e8738a;
+    --rose-light: #f3a4b5;
+    --rose-pale: #fce8ed;
+    --mauve: #9b6b8a;
+    --mauve-dark: #6d3f5e;
+    --cream: #fdf6f0;
+    --blush: #f9e0e8;
+    --sage: #8fae9e;
+    --text: #3a2a35;
+    --text-light: #7a5e6e;
+    --white: #ffffff;
+    --shadow: 0 8px 32px rgba(155,107,138,0.15);
+    --shadow-sm: 0 2px 12px rgba(155,107,138,0.1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #fce8ed 0%, #f3d0de 40%, #e8c5d4 70%, #d4a0bf 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23e8738a' fill-opacity='0.08'%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(232,115,138,0.2);
+    border: 1px solid rgba(232,115,138,0.4);
+    color: var(--mauve-dark);
+    padding: 6px 18px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 24px;
+    backdrop-filter: blur(6px);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 7vw, 5rem);
+    color: var(--mauve-dark);
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--rose);
+  }
+  .hero p {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    max-width: 600px;
+    margin: 0 auto 40px;
+  }
+  .hero-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-nav a {
+    background: white;
+    color: var(--mauve-dark);
+    text-decoration: none;
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.25s ease;
+    border: 1.5px solid transparent;
+  }
+  .hero-nav a:hover {
+    background: var(--rose);
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+  .hero-deco {
+    position: absolute;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,115,138,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-deco.left  { top: -80px; left: -80px; }
+  .hero-deco.right { bottom: -80px; right: -80px; }
+
+  /* ── NAV STICKY ── */
+  .sticky-nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(253,246,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(232,115,138,0.2);
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .sticky-nav .brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--mauve-dark);
+    font-weight: 700;
+  }
+  .sticky-nav .links {
+    display: flex; gap: 6px; flex-wrap: wrap;
+  }
+  .sticky-nav .links a {
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 0.82rem;
+    padding: 5px 12px;
+    border-radius: 20px;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+  .sticky-nav .links a:hover {
+    background: var(--rose-pale);
+    color: var(--rose);
+  }
+
+  /* ── SECTION LAYOUT ── */
+  .section {
+    padding: 80px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    color: var(--mauve-dark);
+    margin-bottom: 10px;
+  }
+  .section-sub {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    margin-bottom: 48px;
+    max-width: 600px;
+  }
+  .divider {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--rose), var(--rose-light));
+    border-radius: 10px;
+    margin: 14px 0 20px;
+  }
+
+  /* ── INTRO BOX ── */
+  .intro-box {
+    background: linear-gradient(135deg, var(--blush), var(--rose-pale));
+    border-radius: 20px;
+    padding: 36px 40px;
+    margin-bottom: 60px;
+    border-left: 4px solid var(--rose);
+    box-shadow: var(--shadow-sm);
+  }
+  .intro-box h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--mauve-dark);
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+  }
+  .intro-box p { color: var(--text); font-size: 0.97rem; }
+
+  /* ── DISEASE CARD ── */
+  .disease-card {
+    background: white;
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    margin-bottom: 60px;
+    overflow: hidden;
+    border: 1px solid rgba(232,115,138,0.12);
+    animation: fadeUp 0.6s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .disease-header {
+    padding: 32px 40px 28px;
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+    background: linear-gradient(135deg, var(--rose-pale) 0%, white 60%);
+    border-bottom: 1px solid var(--blush);
+  }
+  .disease-icon {
+    font-size: 3rem;
+    flex-shrink: 0;
+    line-height: 1;
+    filter: drop-shadow(0 2px 6px rgba(155,107,138,0.3));
+  }
+  .disease-header-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    color: var(--mauve-dark);
+    margin-bottom: 6px;
+  }
+  .disease-header-text .also-known {
+    font-size: 0.88rem;
+    color: var(--text-light);
+    font-style: italic;
+  }
+  .disease-body { padding: 36px 40px; }
+
+  /* ── INFO GRID ── */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .info-chip {
+    background: var(--cream);
+    border: 1px solid rgba(232,115,138,0.2);
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+  .info-chip .chip-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--rose);
+    margin-bottom: 6px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .info-chip .chip-value {
+    font-size: 0.93rem;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  /* ── ACCORDION / TABS ── */
+  .tabs {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 24px;
+  }
+  .tab-btn {
+    background: var(--cream);
+    border: 1.5px solid rgba(232,115,138,0.25);
+    color: var(--text-light);
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .tab-btn.active, .tab-btn:hover {
+    background: var(--rose);
+    color: white;
+    border-color: var(--rose);
+  }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── DETAIL BLOCKS ── */
+  .detail-block {
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 22px 26px;
+    margin-bottom: 16px;
+  }
+  .detail-block h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--mauve);
+    margin-bottom: 10px;
+    font-size: 1.05rem;
+  }
+  .detail-block ul {
+    padding-left: 18px;
+  }
+  .detail-block ul li {
+    color: var(--text);
+    font-size: 0.93rem;
+    margin-bottom: 6px;
+  }
+  .detail-block ul li::marker { color: var(--rose); }
+  .detail-block p { font-size: 0.93rem; color: var(--text); }
+
+  .cycle-steps {
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .cycle-step {
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .step-num {
+    background: var(--rose);
+    color: white;
+    font-weight: 700;
+    font-size: 0.8rem;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .step-text { font-size: 0.93rem; color: var(--text); }
+
+  /* ── SYMPTOM TAGS ── */
+  .symptom-tags {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-top: 6px;
+  }
+  .symptom-tag {
+    background: var(--blush);
+    color: var(--mauve-dark);
+    border-radius: 50px;
+    padding: 4px 14px;
+    font-size: 0.83rem;
+    font-weight: 500;
+    border: 1px solid rgba(155,107,138,0.2);
+  }
+
+  /* ── IMAGE PANEL ── */
+  .image-row {
+    display: flex; gap: 16px; flex-wrap: wrap; margin: 24px 0;
+  }
+  .img-card {
+    flex: 1; min-width: 200px;
+    background: var(--blush);
+    border-radius: 16px;
+    overflow: hidden;
+    text-align: center;
+    border: 1px solid rgba(232,115,138,0.15);
+  }
+  .img-card img {
+    width: 100%; height: 160px;
+    object-fit: cover; display: block;
+    border-bottom: 1px solid rgba(232,115,138,0.15);
+  }
+  .img-card .img-caption {
+    padding: 10px;
+    font-size: 0.78rem;
+    color: var(--text-light);
+    font-style: italic;
+  }
+
+  /* Para imagens do Wikimedia — SVG representativo inline */
+  .svg-diagram {
+    width: 100%; height: 180px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem;
+    background: linear-gradient(135deg, var(--blush), var(--rose-pale));
+  }
+
+  /* ── COMPARISON TABLE ── */
+  .compare-wrap { overflow-x: auto; margin-top: 40px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+  }
+  thead { background: linear-gradient(135deg, var(--mauve-dark), var(--mauve)); color: white; }
+  th { padding: 14px 16px; text-align: left; font-weight: 600; white-space: nowrap; }
+  td { padding: 12px 16px; border-bottom: 1px solid var(--blush); vertical-align: top; }
+  tbody tr:nth-child(even) { background: var(--cream); }
+  tbody tr:hover { background: var(--rose-pale); transition: background 0.2s; }
+
+  /* ── QUIZ ── */
+  #quiz-section {
+    background: linear-gradient(135deg, #2a1a25, #4a2a40);
+    padding: 80px 20px;
+  }
+  .quiz-inner {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  .quiz-inner .section-title { color: var(--rose-light); }
+  .quiz-inner .section-sub { color: rgba(255,255,255,0.6); }
+  .quiz-inner .divider { background: linear-gradient(90deg, var(--rose-light), var(--rose)); }
+
+  .quiz-question {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(232,115,138,0.2);
+    border-radius: 20px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(6px);
+  }
+  .quiz-question .q-num {
+    font-size: 0.75rem;
+    color: var(--rose-light);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-bottom: 10px;
+  }
+  .quiz-question .q-text {
+    color: white;
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 20px;
+    line-height: 1.55;
+  }
+  .options {
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .option-btn {
+    background: rgba(255,255,255,0.07);
+    border: 1.5px solid rgba(255,255,255,0.12);
+    color: rgba(255,255,255,0.85);
+    padding: 12px 18px;
+    border-radius: 12px;
+    text-align: left;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .option-btn:hover:not(:disabled) {
+    background: rgba(232,115,138,0.2);
+    border-color: var(--rose);
+    color: white;
+  }
+  .option-btn.correct {
+    background: rgba(143,174,158,0.3);
+    border-color: var(--sage);
+    color: #c8f0e0;
+  }
+  .option-btn.wrong {
+    background: rgba(232,115,138,0.2);
+    border-color: var(--rose);
+    color: #ffc0cc;
+  }
+  .feedback {
+    margin-top: 12px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    font-size: 0.88rem;
+    display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.correct-msg { background: rgba(143,174,158,0.2); color: #c8f0e0; }
+  .feedback.wrong-msg   { background: rgba(232,115,138,0.15); color: #ffc0cc; }
+
+  .quiz-result {
+    text-align: center;
+    padding: 40px 20px;
+    display: none;
+  }
+  .quiz-result.show { display: block; }
+  .result-score {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    color: var(--rose-light);
+    margin: 10px 0;
+  }
+  .result-msg {
+    color: rgba(255,255,255,0.7);
+    font-size: 1rem;
+    margin-bottom: 28px;
+  }
+  .btn-restart {
+    background: var(--rose);
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 50px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-restart:hover {
+    background: var(--mauve-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(155,107,138,0.5);
+  }
+
+  .progress-bar-wrap {
+    background: rgba(255,255,255,0.1);
+    height: 6px;
+    border-radius: 10px;
+    margin-bottom: 36px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--rose), var(--rose-light));
+    border-radius: 10px;
+    transition: width 0.5s ease;
+    width: 0%;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--mauve-dark);
+    color: rgba(255,255,255,0.55);
+    text-align: center;
+    padding: 32px 20px;
+    font-size: 0.85rem;
+  }
+  footer strong { color: var(--rose-light); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    .disease-header { flex-direction: column; padding: 24px 22px 20px; }
+    .disease-body { padding: 24px 22px; }
+    .info-grid { grid-template-columns: 1fr 1fr; }
+    .sticky-nav .links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-deco left"></div>
+  <div class="hero-deco right"></div>
+  <span class="hero-badge">🔬 Biologia · 3º Ano EM</span>
+  <h1>Guia Completo de<br><em>Protozooses</em></h1>
+  <p>Tudo que você precisa saber sobre doenças causadas por protozoários — parasita, hospedeiro, vetor, sintomas, ciclo de vida e profilaxia.</p>
+  <nav class="hero-nav">
+    <a href="#intro">Introdução</a>
+    <a href="#leishmaniose">Leishmaniose</a>
+    <a href="#chagas">Doença de Chagas</a>
+    <a href="#malaria">Malária</a>
+    <a href="#amebíase">Amebíase</a>
+    <a href="#giardia">Giardíase</a>
+    <a href="#toxoplasmose">Toxoplasmose</a>
+    <a href="#tricô">Tricomoníase</a>
+    <a href="#comparacao">Comparação</a>
+    <a href="#quiz-section">Quiz 🎯</a>
+  </nav>
+</section>
+
+<!-- STICKY NAV -->
+<nav class="sticky-nav">
+  <span class="brand">🌸 Protozooses</span>
+  <div class="links">
+    <a href="#leishmaniose">Leishmaniose</a>
+    <a href="#chagas">Chagas</a>
+    <a href="#malaria">Malária</a>
+    <a href="#amebíase">Amebíase</a>
+    <a href="#giardia">Giardíase</a>
+    <a href="#toxoplasmose">Toxoplasmose</a>
+    <a href="#tricô">Tricomoníase</a>
+    <a href="#quiz-section">Quiz</a>
+  </div>
+</nav>
+
+<!-- INTRODUÇÃO -->
+<section class="section" id="intro">
+  <h2 class="section-title">O que são Protozooses?</h2>
+  <div class="divider"></div>
+  <p class="section-sub">Uma visão geral antes de entrar nas doenças individualmente.</p>
+
+  <div class="intro-box">
+    <h3>📚 Conceito Essencial</h3>
+    <p><strong>Protozooses</strong> são doenças infecciosas causadas por <strong>protozoários</strong> — organismos unicelulares eucarióticos pertencentes ao reino Protista. Eles podem ser parasitas intracelulares ou extracelulares e costumam depender de um <strong>vetor</strong> (geralmente um inseto) ou de vias de transmissão como água e alimentos contaminados.</p>
+  </div>
+
+  <div class="info-grid">
+    <div class="info-chip">
+      <div class="chip-label">🦠 Agente</div>
+      <div class="chip-value">Protozoários (eucariontes unicelulares)</div>
+    </div>
+    <div class="info-chip">
+      <div class="chip-label">🌍 Distribuição</div>
+      <div class="chip-value">Predominantes em regiões tropicais e subtropicais</div>
+    </div>
+    <div class="info-chip">
+      <div class="chip-label">🦟 Principais Vetores</div>
+      <div class="chip-value">Insetos hematófagos (mosquitos, barbeiros, flebotomíneos)</div>
+    </div>
+    <div class="info-chip">
+      <div class="chip-label">💧 Transmissão direta</div>
+      <div class="chip-value">Água/alimento contaminados, contato sexual, transplacentária</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     1. LEISHMANIOSE
+═══════════════════════════════════════ -->
+<section class="section" id="leishmaniose">
+  <div class="disease-card">
+    <div class="disease-header">
+      <div class="disease-icon">🪲</div>
+      <div class="disease-header-text">
+        <h2>Leishmaniose</h2>
+        <span class="also-known">Calazar (visceral) · Úlcera de Bauru (tegumentar)</span>
+      </div>
+    </div>
+    <div class="disease-body">
+
+      <div class="info-grid">
+        <div class="info-chip">
+          <div class="chip-label">🦠 Agente Causador</div>
+          <div class="chip-value">Leishmania sp. (L. chagasi, L. braziliensis, L. major)</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">👥 Hospedeiro Definitivo</div>
+          <div class="chip-value">Ser humano; cão (reservatório importante)</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">🦟 Vetor (intermediário)</div>
+          <div class="chip-value">Flebotomíneo (Lutzomyia sp.) — mosquito-palha / birigui</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">🐕 Reservatório</div>
+          <div class="chip-value">Cães domésticos, raposas, gambás</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">📍 Localização</div>
+          <div class="chip-value">Brasil, Mediterrâneo, África, Ásia (doença tropical negligenciada)</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">🔬 Tipo de parasita</div>
+          <div class="chip-value">Intracelular obrigatório (macrófagos)</div>
+        </div>
+      </div>
+
+      <!-- TABS -->
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab(this, 'leish-sintomas')">Sintomas</button>
+        <button class="tab-btn" onclick="showTab(this, 'leish-ciclo')">Ciclo de Vida</button>
+        <button class="tab-btn" onclick="showTab(this, 'leish-profilaxia')">Profilaxia</button>
+        <button class="tab-btn" onclick="showTab(this, 'leish-tipos')">Tipos</button>
+      </div>
+
+      <div id="leish-sintomas" class="tab-panel active">
+        <div class="detail-block">
+          <h4>Leishmaniose Tegumentar (LT)</h4>
+          <div class="symptom-tags">
+            <span class="symptom-tag">Úlceras na pele</span>
+            <span class="symptom-tag">Lesões nas mucosas</span>
+            <span class="symptom-tag">Destruição do nariz e boca</span>
+            <span class="symptom-tag">Feridas indolores</span>
+            <span class="symptom-tag">Cicatrizes deformantes</span>
+          </div>
+        </div>
+        <div class="detail-block">
+          <h4>Leishmaniose Visceral (Calazar)</h4>
+          <div class="symptom-tags">
+            <span class="symptom-tag">Febre prolongada</span>
+            <span class="symptom-tag">Emagrecimento extremo</span>
+            <span class="symptom-tag">Anemia</span>
+            <span class="symptom-tag">Hepatoesplenomegalia (fígado e baço aumentados)</span>
+            <span class="symptom-tag">Queda de cabelo</span>
+            <span class="symptom-tag">Imunodepressão</span>
+            <span class="symptom-tag">Pode levar à morte se não tratada</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="leish-ciclo" class="tab-panel">
+        <div class="detail-block">
+          <h4>Ciclo Biológico</h4>
+          <div class="cycle-steps">
+            <div class="cycle-step"><div class="step-num">1</div><div class="step-text"><strong>Flebotomíneo infectado</strong> pica o humano e inocula as formas <em>promastigotas</em> (flageladas, alongadas) na pele.</div></div>
+            <div class="cycle-step"><div class="step-num">2</div><div class="step-text">Os promastigotas são fagocitados pelos <strong>macrófagos</strong> do hospedeiro.</div></div>
+            <div class="cycle-step"><div class="step-num">3</div><div class="step-text">Dentro dos macrófagos, transformam-se em <em>amastigotas</em> (sem flagelo) e se multiplicam por divisão binária.</div></div>
+            <div class="cycle-step"><div class="step-num">4</div><div class="step-text">Os macrófagos se rompem, liberando amastigotas que infectam novos macrófagos ou circulam pelo sangue.</div></div>
+            <div class="cycle-step"><div class="step-num">5</div><div class="step-text">O <strong>flebotomíneo saudável</strong> pica o humano infectado, ingere os amastigotas, que se transformam novamente em promastigotas no intestino do inseto → ciclo recomeça.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="leish-profilaxia" class="tab-panel">
+        <div class="detail-block">
+          <h4>Medidas de Prevenção</h4>
+          <ul>
+            <li>Uso de repelentes e mosquiteiros de malha fina (o flebotomíneo é menor que o mosquito comum)</li>
+            <li>Roupas compridas ao entardecer (período de maior atividade do vetor)</li>
+            <li>Eliminação de cães soropositivos (medida controversa e debatida)</li>
+            <li>Vacinação canina (LeishTec® disponível no Brasil)</li>
+            <li>Borrifação de inseticida nos domicílios</li>
+            <li>Saneamento ambiental — limpeza de entulhos e matéria orgânica</li>
+            <li>Diagnóstico precoce e tratamento com antimoniais pentavalentes</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="leish-tipos" class="tab-panel">
+        <div class="detail-block">
+          <h4>Formas Clínicas</h4>
+          <ul>
+            <li><strong>Tegumentar Localizada:</strong> úlcera bem delimitada, fundo granuloso, borda elevada — a clássica "úlcera de Bauru".</li>
+            <li><strong>Tegumentar Difusa:</strong> nódulos difusos pelo corpo, difícil tratamento.</li>
+            <li><strong>Mucocutânea:</strong> destruição de mucosas nasais, orais e faríngeas — grave.</li>
+            <li><strong>Visceral (Calazar):</strong> forma sistêmica mais grave, afeta fígado, baço, medula óssea.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     2. DOENÇA DE CHAGAS
+═══════════════════════════════════════ -->
+<section class="section" id="chagas">
+  <div class="disease-card">
+    <div class="disease-header">
+      <div class="disease-icon">🪳</div>
+      <div class="disease-header-text">
+        <h2>Doença de Chagas</h2>
+        <span class="also-known">Tripanossomíase Americana · Mal de Chagas</span>
+      </div>
+    </div>
+    <div class="disease-body">
+
+      <div class="info-grid">
+        <div class="info-chip">
+          <div class="chip-label">🦠 Agente Causador</div>
+          <div class="chip-value">Trypanosoma cruzi</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">👥 Hospedeiro Definitivo</div>
+          <div class="chip-value">Ser humano; mamíferos silvestres (gambás, tatus, macacos)</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">🪳 Vetor</div>
+          <div class="chip-value">Triatoma infestans — barbeiro / chupão / bicho-besouro</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">⚠️ Transmissão</div>
+          <div class="chip-value">Fezes do barbeiro na picada; transfusão sanguínea; transplacentária; alimentos contaminados</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">🔬 Tipo de parasita</div>
+          <div class="chip-value">Intracelular (células musculares e nervosas)</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">📍 Endemia</div>
+          <div class="chip-value">América Latina; Brasil (Norte, Nordeste, Centro-Oeste)</div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab(this, 'chagas-sint')">Sintomas</button>
+        <button class="tab-btn" onclick="showTab(this, 'chagas-ciclo')">Ciclo de Vida</button>
+        <button class="tab-btn" onclick="showTab(this, 'chagas-prof')">Profilaxia</button>
+        <button class="tab-btn" onclick="showTab(this, 'chagas-fases')">Fases da Doença</button>
+      </div>
+
+      <div id="chagas-sint" class="tab-panel active">
+        <div class="detail-block">
+          <h4>Fase Aguda</h4>
+          <div class="symptom-tags">
+            <span class="symptom-tag">Sinal de Romaña (inchaço ao redor do olho)</span>
+            <span class="symptom-tag">Febre</span>
+            <span class="symptom-tag">Mal-estar geral</span>
+            <span class="symptom-tag">Inflamação no local da picada</span>
+            <span class="symptom-tag">Miocardite aguda (raramente)</span>
+          </div>
+        </div>
+        <div class="detail-block">
+          <h4>Fase Crônica</h4>
+          <div class="symptom-tags">
+            <span class="symptom-tag">Cardiopatia chagásica (arritmias, insuficiência cardíaca)</span>
+            <span class="symptom-tag">Megaesôfago</span>
+            <span class="symptom-tag">Megacólon</span>
+            <span class="symptom-tag">Morte súbita</span>
+            <span class="symptom-tag">Muitos casos assintomáticos por anos</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="chagas-ciclo" class="tab-panel">
+        <div class="detail-block">
+          <h4>Ciclo Biológico — Trypanosoma cruzi</h4>
+          <div class="cycle-steps">
+            <div class="cycle-step"><div class="step-num">1</div><div class="step-text"><strong>Barbeiro infectado</strong> pica o humano e defeca próximo à picada, eliminando <em>tripomastigotas metacíclicos</em> nas fezes.</div></div>
+            <div class="cycle-step"><div class="step-num">2</div><div class="step-text">O ser humano coça o local e esfrega as fezes na ferida ou em mucosas → parasitas entram na circulação.</div></div>
+            <div class="cycle-step"><div class="step-num">3</div><div class="step-text">Os tripomastigotas invadem células (principalmente musculares e macrófagos) e se transformam em <em>amastigotas</em>, multiplicando-se.</div></div>
+            <div class="cycle-step"><div class="step-num">4</div><div class="step-text">As células se rompem, liberando tripomastigotas no sangue, que podem infectar novas células ou chegar ao coração.</div></div>
+            <div class="cycle-step"><div class="step-num">5</div><div class="step-text"><strong>Barbeiro saudável</strong> pica o infectado, ingere tripomastigotas → no intestino do inseto se transformam em <em>epimastigotas</em> → depois em tripomastigotas metacíclicos nas fezes → ciclo reinicia.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="chagas-prof" class="tab-panel">
+        <div class="detail-block">
+          <h4>Profilaxia</h4>
+          <ul>
+            <li>Melhoria das condições habitacionais — reboco das paredes de pau a pique (o barbeiro vive em frestas)</li>
+            <li>Borrifação de inseticida residual nos domicílios</li>
+            <li>Uso de mosquiteiro</li>
+            <li>Triagem sorológica rigorosa em bancos de sangue</li>
+            <li>Cuidados com alimentos — evitar consumo de caldo de cana e açaí sem pasteurização em áreas endêmicas</li>
+            <li>Diagnóstico precoce — tratamento com benznidazol ou nifurtimox</li>
+            <li>Controle pré-natal para evitar transmissão vertical</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="chagas-fases" class="tab-panel">
+        <div class="detail-block">
+          <h4>Progressão da Doença</h4>
+          <ul>
+            <li><strong>Fase Aguda (semanas a meses):</strong> Sinal de Romaña, febre, linfadenopatia. Pode ser leve e passar despercebida.</li>
+            <li><strong>Fase Indeterminada (anos a décadas):</strong> Paciente infectado, exames positivos, sem sintomas. Pode durar a vida toda.</li>
+            <li><strong>Fase Crônica (30–40% dos casos):</strong> Cardiopatia chagásica crônica é a principal causa de morte. Mega-esôfago e mega-cólon também ocorrem.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     3. MALÁRIA
+═══════════════════════════════════════ -->
+<section class="section" id="malaria">
+  <div class="disease-card">
+    <div class="disease-header">
+      <div class="disease-icon">🦟</div>
+      <div class="disease-header-text">
+        <h2>Malária</h2>
+        <span class="also-known">Paludismo · Maleita · Impaludismo · Febre terçã e quartã</span>
+      </div>
+    </div>
+    <div class="disease-body">
+
+      <div class="info-grid">
+        <div class="info-chip">
+          <div class="chip-label">🦠 Agente Causador</div>
+          <div class="chip-value">Plasmodium vivax (mais comum no BR), P. falciparum (mais grave), P. malariae, P. ovale</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">👥 Hospedeiro Definitivo</div>
+          <div class="chip-value">Mosquito Anopheles fêmea (reprodução sexuada ocorre no mosquito)</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">🦟 Vetor / Hospedeiro Intermediário</div>
+          <div class="chip-value">Anopheles darlingi (no Brasil) — mosquito da malária</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">👤 Hospedeiro Intermediário</div>
+          <div class="chip-value">Ser humano (reprodução assexuada nos eritrócitos e hepatócitos)</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">🌡️ Característica</div>
+          <div class="chip-value">Ciclos de febre a cada 48h (P. vivax) ou 72h (P. malariae)</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">📍 Endemia</div>
+          <div class="chip-value">Amazônia legal (Pará, Amazonas), África Subsaariana</div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab(this, 'mal-sint')">Sintomas</button>
+        <button class="tab-btn" onclick="showTab(this, 'mal-ciclo')">Ciclo de Vida</button>
+        <button class="tab-btn" onclick="showTab(this, 'mal-prof')">Profilaxia</button>
+      </div>
+
+      <div id="mal-sint" class="tab-panel active">
+        <div class="detail-block">
+          <h4>Tríade Clássica da Malária</h4>
+          <div class="symptom-tags">
+            <span class="symptom-tag">Calafrio (tremores intensos)</span>
+            <span class="symptom-tag">Febre alta (40–41°C)</span>
+            <span class="symptom-tag">Suor intenso (fim do ciclo)</span>
+          </div>
+          <p style="margin-top:12px; font-size:0.88rem; color:var(--text-light)">Esse ciclo se repete a cada 48h (febre terçã) ou 72h (febre quartã), coincidindo com a lise dos eritrócitos.</p>
+        </div>
+        <div class="detail-block">
+          <h4>Outros sintomas</h4>
+          <div class="symptom-tags">
+            <span class="symptom-tag">Anemia hemolítica</span>
+            <span class="symptom-tag">Esplenomegalia</span>
+            <span class="symptom-tag">Hepatomegalia</span>
+            <span class="symptom-tag">Cefaleia</span>
+            <span class="symptom-tag">Vômitos</span>
+          </div>
+        </div>
+        <div class="detail-block">
+          <h4>Malária Grave (P. falciparum)</h4>
+          <div class="symptom-tags">
+            <span class="symptom-tag">Malária cerebral (coma)</span>
+            <span class="symptom-tag">Insuficiência renal aguda</span>
+            <span class="symptom-tag">Hipoglicemia</span>
+            <span class="symptom-tag">Edema pulmonar</span>
+            <span class="symptom-tag">Alta mortalidade</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="mal-ciclo" class="tab-panel">
+        <div class="detail-block">
+          <h4>Ciclo no Ser Humano (assexuado — esquizogonia)</h4>
+          <div class="cycle-steps">
+            <div class="cycle-step"><div class="step-num">1</div><div class="step-text"><strong>Anopheles fêmea</strong> infectada pica o humano e inocula <em>esporozoítos</em> na corrente sanguínea.</div></div>
+            <div class="cycle-step"><div class="step-num">2</div><div class="step-text">Esporozoítos chegam ao <strong>fígado</strong>, infectam hepatócitos e se multiplicam → formam <em>merozoítos</em> (fase hepática / pré-eritrocítica).</div></div>
+            <div class="cycle-step"><div class="step-num">3</div><div class="step-text">Merozoítos são liberados e invadem <strong>eritrócitos</strong> (hemácias) → fase eritrocítica: trofozoíto → esquizonte → merozoítos.</div></div>
+            <div class="cycle-step"><div class="step-num">4</div><div class="step-text">Hemácias se rompem (cada 48 ou 72h) liberando merozoítos + toxinas → causa os picos de febre.</div></div>
+            <div class="cycle-step"><div class="step-num">5</div><div class="step-text">Alguns merozoítos se diferenciam em <em>gametócitos</em> (formas sexuadas) que ficam no sangue.</div></div>
+          </div>
+        </div>
+        <div class="detail-block">
+          <h4>Ciclo no Mosquito (sexuado — esporogonia)</h4>
+          <div class="cycle-steps">
+            <div class="cycle-step"><div class="step-num">6</div><div class="step-text"><strong>Anopheles</strong> pica o humano infectado e ingere gametócitos → no estômago do mosquito, ocorre a fecundação.</div></div>
+            <div class="cycle-step"><div class="step-num">7</div><div class="step-text">Forma-se o <em>zigoto</em> → <em>oocineto</em> → <em>oocisto</em> na parede do estômago → <em>esporozoítos</em> migram para as glândulas salivares.</div></div>
+            <div class="cycle-step"><div class="step-num">8</div><div class="step-text">Na próxima picada, o mosquito inocula esporozoítos → ciclo recomeça no humano.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="mal-prof" class="tab-panel">
+        <div class="detail-block">
+          <h4>Profilaxia</h4>
+          <ul>
+            <li>Eliminação de criadouros de água parada (Anopheles necessita de água limpa parada)</li>
+            <li>Uso de repelentes, mosquiteiros impregnados com inseticida</li>
+            <li>Telas nas janelas e portas</li>
+            <li>Quimioprofilaxia para viajantes (cloroquina ou mefloquina)</li>
+            <li>Diagnóstico rápido com gota espessa (exame de lâmina) e teste rápido</li>
+            <li>Tratamento com cloroquina + primaquina (P. vivax) ou artemisina (P. falciparum)</li>
+            <li>Vacinação: RTS,S (aprovada pela OMS em 2021 — limitada a crianças africanas)</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     4. AMEBÍASE
+═══════════════════════════════════════ -->
+<section class="section" id="amebíase">
+  <div class="disease-card">
+    <div class="disease-header">
+      <div class="disease-icon">💧</div>
+      <div class="disease-header-text">
+        <h2>Amebíase</h2>
+        <span class="also-known">Disenteria amebiana</span>
+      </div>
+    </div>
+    <div class="disease-body">
+
+      <div class="info-grid">
+        <div class="info-chip">
+          <div class="chip-label">🦠 Agente Causador</div>
+          <div class="chip-value">Entamoeba histolytica</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">👥 Hospedeiro</div>
+          <div class="chip-value">Ser humano (único hospedeiro natural)</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">🔄 Transmissão</div>
+          <div class="chip-value">Fecal-oral: água e alimentos contaminados com cistos</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">🚫 Vetor</div>
+          <div class="chip-value">Nenhum vetor biológico — transmissão direta por cistos</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">🏠 Habitat</div>
+          <div class="chip-value">Intestino grosso (cólon)</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">🌍 Ocorrência</div>
+          <div class="chip-value">Mundial — mais frequente em países com saneamento precário</div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab(this, 'ameb-sint')">Sintomas</button>
+        <button class="tab-btn" onclick="showTab(this, 'ameb-ciclo')">Ciclo de Vida</button>
+        <button class="tab-btn" onclick="showTab(this, 'ameb-prof')">Profilaxia</button>
+      </div>
+
+      <div id="ameb-sint" class="tab-panel active">
+        <div class="detail-block">
+          <h4>Forma Intestinal (mais comum)</h4>
+          <div class="symptom-tags">
+            <span class="symptom-tag">Diarreia (com muco e sangue — disenteria)</span>
+            <span class="symptom-tag">Cólicas abdominais intensas</span>
+            <span class="symptom-tag">Tenesmo (urgência para defecar)</span>
+            <span class="symptom-tag">Febre baixa</span>
+          </div>
+          <p style="margin-top:10px; font-size:0.88rem">⚠️ Muitos infectados são <strong>portadores assintomáticos</strong> (forma trofozoítica não invasiva).</p>
+        </div>
+        <div class="detail-block">
+          <h4>Forma Extraintestinal</h4>
+          <div class="symptom-tags">
+            <span class="symptom-tag">Abscesso hepático amebiano (mais comum)</span>
+            <span class="symptom-tag">Abscesso pulmonar</span>
+            <span class="symptom-tag">Abscesso cerebral (raro)</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="ameb-ciclo" class="tab-panel">
+        <div class="detail-block">
+          <h4>Ciclo Biológico</h4>
+          <div class="cycle-steps">
+            <div class="cycle-step"><div class="step-num">1</div><div class="step-text">Ingestão de <strong>cistos</strong> (forma infectante) presentes em água ou alimentos contaminados com fezes humanas.</div></div>
+            <div class="cycle-step"><div class="step-num">2</div><div class="step-text">No intestino delgado, os cistos se transformam em <em>trofozoítos</em> (forma ativa e invasiva).</div></div>
+            <div class="cycle-step"><div class="step-num">3</div><div class="step-text">Trofozoítos colonizam o <strong>intestino grosso</strong>. Podem permanecer na luz intestinal (forma não invasiva) ou invadir a parede intestinal causando úlceras.</div></div>
+            <div class="cycle-step"><div class="step-num">4</div><div class="step-text">Na forma invasiva, trofozoítos podem cair na corrente sanguínea e alcançar o <strong>fígado</strong> (abscesso hepático).</div></div>
+            <div class="cycle-step"><div class="step-num">5</div><div class="step-text">No intestino grosso, trofozoítos se encistam → <strong>cistos</strong> são eliminados nas fezes → contamina o ambiente → ciclo recomeça.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="ameb-prof" class="tab-panel">
+        <div class="detail-block">
+          <h4>Profilaxia</h4>
+          <ul>
+            <li>Saneamento básico — tratamento e canalização de esgoto</li>
+            <li>Cloração e filtragem da água potável</li>
+            <li>Lavagem das mãos com água e sabão antes de comer e após usar o banheiro</li>
+            <li>Lavagem cuidadosa de frutas e verduras (especialmente as consumidas cruas)</li>
+            <li>Evitar ingestão de água de fontes não tratadas</li>
+            <li>Controle de moscas e baratas (veiculam cistos mecanicamente)</li>
+            <li>Tratamento com metronidazol ou tinidazol</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     5. GIARDÍASE
+═══════════════════════════════════════ -->
+<section class="section" id="giardia">
+  <div class="disease-card">
+    <div class="disease-header">
+      <div class="disease-icon">🦠</div>
+      <div class="disease-header-text">
+        <h2>Giardíase</h2>
+        <span class="also-known">Lambliose</span>
+      </div>
+    </div>
+    <div class="disease-body">
+
+      <div class="info-grid">
+        <div class="info-chip">
+          <div class="chip-label">🦠 Agente Causador</div>
+          <div class="chip-value">Giardia lamblia (= G. intestinalis = G. duodenalis)</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">👥 Hospedeiro</div>
+          <div class="chip-value">Ser humano, animais (zoonose)</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">🔄 Transmissão</div>
+          <div class="chip-value">Fecal-oral: água e alimentos contaminados com cistos</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">🏠 Habitat</div>
+          <div class="chip-value">Intestino delgado (duodeno e jejuno)</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">🔬 Morfologia</div>
+          <div class="chip-value">Possui dois núcleos e disco adesivo (parece uma "carinha")</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">👶 Mais afetados</div>
+          <div class="chip-value">Crianças em idade escolar</div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab(this, 'giar-sint')">Sintomas</button>
+        <button class="tab-btn" onclick="showTab(this, 'giar-ciclo')">Ciclo de Vida</button>
+        <button class="tab-btn" onclick="showTab(this, 'giar-prof')">Profilaxia</button>
+      </div>
+
+      <div id="giar-sint" class="tab-panel active">
+        <div class="detail-block">
+          <h4>Quadro Clínico</h4>
+          <div class="symptom-tags">
+            <span class="symptom-tag">Diarreia esteatorreica (gordurosa, espumosa, fétida)</span>
+            <span class="symptom-tag">Distensão abdominal</span>
+            <span class="symptom-tag">Flatulência excessiva</span>
+            <span class="symptom-tag">Náuseas e vômitos</span>
+            <span class="symptom-tag">Má absorção de gorduras e vitaminas</span>
+            <span class="symptom-tag">Emagrecimento</span>
+            <span class="symptom-tag">Desnutrição em crianças</span>
+          </div>
+          <p style="margin-top:10px; font-size:0.88rem">⚠️ A Giardia <strong>não invade</strong> a parede intestinal — age por mecanismo mecânico (tampa as vilosidades) e secreção de substâncias que prejudicam a absorção.</p>
+        </div>
+      </div>
+
+      <div id="giar-ciclo" class="tab-panel">
+        <div class="detail-block">
+          <h4>Ciclo Biológico</h4>
+          <div class="cycle-steps">
+            <div class="cycle-step"><div class="step-num">1</div><div class="step-text">Ingestão de <strong>cistos</strong> (resistentes ao cloro em concentrações normais) em água ou alimentos contaminados.</div></div>
+            <div class="cycle-step"><div class="step-num">2</div><div class="step-text">No duodeno, os cistos se transformam em <em>trofozoítos</em> (flagelados, com disco adesivo).</div></div>
+            <div class="cycle-step"><div class="step-num">3</div><div class="step-text">Trofozoítos aderem às microvilosidades do intestino delgado, prejudicando a absorção de nutrientes.</div></div>
+            <div class="cycle-step"><div class="step-num">4</div><div class="step-text">No intestino grosso, trofozoítos se encistam → <strong>cistos</strong> eliminados nas fezes → contaminação do ambiente.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="giar-prof" class="tab-panel">
+        <div class="detail-block">
+          <h4>Profilaxia</h4>
+          <ul>
+            <li>Saneamento básico e tratamento de água (fervura ou filtração + UV — cistos resistem ao cloro normal)</li>
+            <li>Higiene alimentar rigorosa</li>
+            <li>Lavagem das mãos</li>
+            <li>Evitar água de rios e lagos não tratada</li>
+            <li>Tratamento com metronidazol, tinidazol ou albendazol</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     6. TOXOPLASMOSE
+═══════════════════════════════════════ -->
+<section class="section" id="toxoplasmose">
+  <div class="disease-card">
+    <div class="disease-header">
+      <div class="disease-icon">🐱</div>
+      <div class="disease-header-text">
+        <h2>Toxoplasmose</h2>
+        <span class="also-known">Doença do gato</span>
+      </div>
+    </div>
+    <div class="disease-body">
+
+      <div class="info-grid">
+        <div class="info-chip">
+          <div class="chip-label">🦠 Agente Causador</div>
+          <div class="chip-value">Toxoplasma gondii</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">🐱 Hospedeiro Definitivo</div>
+          <div class="chip-value">Felídeos (gato doméstico e silvestres) — reprodução sexuada ocorre no gato</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">👥 Hospedeiro Intermediário</div>
+          <div class="chip-value">Ser humano, aves, roedores, suínos e quase todos os vertebrados</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">🔄 Transmissão</div>
+          <div class="chip-value">Ingestão de oocistos (fezes de gato), carne crua com cistos, transplacentária</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">⚠️ Risco especial</div>
+          <div class="chip-value">Gestantes e imunossuprimidos — pode causar aborto e malformações fetais</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">🔬 Prevalência</div>
+          <div class="chip-value">~70% dos adultos brasileiros têm anticorpos (maioria infectou-se de forma assintomática)</div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab(this, 'toxo-sint')">Sintomas</button>
+        <button class="tab-btn" onclick="showTab(this, 'toxo-ciclo')">Ciclo de Vida</button>
+        <button class="tab-btn" onclick="showTab(this, 'toxo-prof')">Profilaxia</button>
+      </div>
+
+      <div id="toxo-sint" class="tab-panel active">
+        <div class="detail-block">
+          <h4>Pessoas Imunocompetentes</h4>
+          <div class="symptom-tags">
+            <span class="symptom-tag">Geralmente assintomática</span>
+            <span class="symptom-tag">Linfadenopatia (gânglios aumentados)</span>
+            <span class="symptom-tag">Febre baixa</span>
+            <span class="symptom-tag">Mal-estar</span>
+          </div>
+        </div>
+        <div class="detail-block">
+          <h4>Toxoplasmose Congênita (feto/recém-nascido)</h4>
+          <div class="symptom-tags">
+            <span class="symptom-tag">Hidrocefalia</span>
+            <span class="symptom-tag">Microcefalia</span>
+            <span class="symptom-tag">Coriorretinite (lesões nos olhos)</span>
+            <span class="symptom-tag">Calcificações intracerebrais</span>
+            <span class="symptom-tag">Aborto espontâneo</span>
+            <span class="symptom-tag">Surdez</span>
+          </div>
+        </div>
+        <div class="detail-block">
+          <h4>Imunossuprimidos (HIV, transplantados)</h4>
+          <div class="symptom-tags">
+            <span class="symptom-tag">Toxoplasmose cerebral (encefalite)</span>
+            <span class="symptom-tag">Convulsões</span>
+            <span class="symptom-tag">Deficiência neurológica grave</span>
+            <span class="symptom-tag">Pode ser fatal</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="toxo-ciclo" class="tab-panel">
+        <div class="detail-block">
+          <h4>Ciclo Biológico</h4>
+          <div class="cycle-steps">
+            <div class="cycle-step"><div class="step-num">1</div><div class="step-text"><strong>Gato</strong> (hospedeiro definitivo) ingere tecidos com cistos (roedor, pássaro) → reprodução sexuada no intestino do gato → <em>oocistos</em> eliminados nas fezes.</div></div>
+            <div class="cycle-step"><div class="step-num">2</div><div class="step-text">Oocistos esporulam no ambiente em 1–5 dias e tornam-se infectantes.</div></div>
+            <div class="cycle-step"><div class="step-num">3</div><div class="step-text"><strong>Humano</strong> ingere oocistos (contato com areia de gateiro, hortaliças mal lavadas) ou ingere carne crua/mal cozida contendo <em>cistos teciduais</em>.</div></div>
+            <div class="cycle-step"><div class="step-num">4</div><div class="step-text">No intestino humano, liberam-se <em>taquizoítos</em> (forma ativa) que se disseminam pelo sangue e invadem tecidos (músculo, cérebro, olhos).</div></div>
+            <div class="cycle-step"><div class="step-num">5</div><div class="step-text">No sistema imune competente, os taquizoítos se encistam como <em>bradizoítos</em> → <strong>cistos teciduais</strong> que persistem por toda a vida (latência).</div></div>
+            <div class="cycle-step"><div class="step-num">6</div><div class="step-text"><strong>Transmissão transplacentária:</strong> se a grávida se infecta pela 1ª vez, os taquizoítos cruzam a placenta e infectam o feto.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="toxo-prof" class="tab-panel">
+        <div class="detail-block">
+          <h4>Profilaxia</h4>
+          <ul>
+            <li>Lavar bem as mãos após manusear gatos ou areia de gateiro</li>
+            <li>Não consumir carne crua ou mal passada (congelamento a −20°C por 2 dias destrói cistos)</li>
+            <li>Gestantes: evitar contato com fezes de gato; realizar sorologia no pré-natal</li>
+            <li>Lavar bem frutas, verduras e legumes</li>
+            <li>Manter os gatos domésticos alimentados com ração (evitar que cacem e ingiram roedores)</li>
+            <li>Tratamento com sulfadiazina + pirimetamina (especialmente em gestantes e imunossuprimidos)</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     7. TRICOMONÍASE
+═══════════════════════════════════════ -->
+<section class="section" id="tricô">
+  <div class="disease-card">
+    <div class="disease-header">
+      <div class="disease-icon">💊</div>
+      <div class="disease-header-text">
+        <h2>Tricomoníase</h2>
+        <span class="also-known">IST protozoária mais comum do mundo</span>
+      </div>
+    </div>
+    <div class="disease-body">
+
+      <div class="info-grid">
+        <div class="info-chip">
+          <div class="chip-label">🦠 Agente Causador</div>
+          <div class="chip-value">Trichomonas vaginalis</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">👥 Hospedeiro</div>
+          <div class="chip-value">Ser humano (único hospedeiro)</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">🔄 Transmissão</div>
+          <div class="chip-value">Sexual (principal); raro por fômites (toalhas úmidas, assentos)</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">🚫 Vetor</div>
+          <div class="chip-value">Nenhum — transmissão direta pessoa a pessoa</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">🏠 Habitat</div>
+          <div class="chip-value">Trato urogenital (vagina, uretra)</div>
+        </div>
+        <div class="info-chip">
+          <div class="chip-label">🔬 Morfologia</div>
+          <div class="chip-value">Flagelado piriforme — não forma cisto, só trofozoíto</div>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="showTab(this, 'tric-sint')">Sintomas</button>
+        <button class="tab-btn" onclick="showTab(this, 'tric-prof')">Profilaxia</button>
+      </div>
+
+      <div id="tric-sint" class="tab-panel active">
+        <div class="detail-block">
+          <h4>Na mulher (mais sintomática)</h4>
+          <div class="symptom-tags">
+            <span class="symptom-tag">Corrimento vaginal amarelo-esverdeado, espumoso e fétido</span>
+            <span class="symptom-tag">Prurido vaginal intenso</span>
+            <span class="symptom-tag">Ardor ao urinar</span>
+            <span class="symptom-tag">Vulvovaginite</span>
+            <span class="symptom-tag">Dor durante relação sexual</span>
+          </div>
+        </div>
+        <div class="detail-block">
+          <h4>No homem (geralmente assintomático)</h4>
+          <div class="symptom-tags">
+            <span class="symptom-tag">Uretrite leve</span>
+            <span class="symptom-tag">Ardor ao urinar</span>
+            <span class="symptom-tag">Prostatite (raro)</span>
+            <span class="symptom-tag">Frequentemente sem sintomas (portador)</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="tric-prof" class="tab-panel">
+        <div class="detail-block">
+          <h4>Profilaxia e Tratamento</h4>
+          <ul>
+            <li>Uso de preservativo em todas as relações sexuais</li>
+            <li>Tratamento simultâneo do parceiro (mesmo sem sintomas)</li>
+            <li>Tratamento com metronidazol (dose única) — altamente eficaz</li>
+            <li>Evitar compartilhar toalhas íntimas e roupas de baixo</li>
+            <li>Realizar exames ginecológicos regularmente</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     TABELA COMPARATIVA
+═══════════════════════════════════════ -->
+<section class="section" id="comparacao">
+  <h2 class="section-title">Tabela Comparativa</h2>
+  <div class="divider"></div>
+  <p class="section-sub">Resumo visual para revisão rápida antes da prova.</p>
+
+  <div class="compare-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Doença</th>
+          <th>Agente</th>
+          <th>Vetor / Transmissão</th>
+          <th>Hospedeiro Definitivo</th>
+          <th>Principal Sintoma</th>
+          <th>Profilaxia-chave</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Leishmaniose</strong></td>
+          <td>Leishmania sp.</td>
+          <td>Flebotomíneo (mosquito-palha)</td>
+          <td>Humano / Cão</td>
+          <td>Úlceras / calazar</td>
+          <td>Repelente, telas, vacinação canina</td>
+        </tr>
+        <tr>
+          <td><strong>Doença de Chagas</strong></td>
+          <td>Trypanosoma cruzi</td>
+          <td>Fezes do barbeiro</td>
+          <td>Humano / Mamíferos silvestres</td>
+          <td>Sinal de Romaña / cardiopatia</td>
+          <td>Reboco das paredes, borrifação</td>
+        </tr>
+        <tr>
+          <td><strong>Malária</strong></td>
+          <td>Plasmodium sp.</td>
+          <td>Picada de Anopheles fêmea</td>
+          <td>Mosquito Anopheles</td>
+          <td>Febre cíclica (tríade)</td>
+          <td>Mosquiteiro, repelente, quimioprofilaxia</td>
+        </tr>
+        <tr>
+          <td><strong>Amebíase</strong></td>
+          <td>Entamoeba histolytica</td>
+          <td>Fecal-oral (água/alimento)</td>
+          <td>Humano</td>
+          <td>Disenteria (diarreia com sangue)</td>
+          <td>Saneamento, higiene alimentar</td>
+        </tr>
+        <tr>
+          <td><strong>Giardíase</strong></td>
+          <td>Giardia lamblia</td>
+          <td>Fecal-oral (água/alimento)</td>
+          <td>Humano / Animais</td>
+          <td>Diarreia gordurosa, flatulência</td>
+          <td>Fervura da água, higiene</td>
+        </tr>
+        <tr>
+          <td><strong>Toxoplasmose</strong></td>
+          <td>Toxoplasma gondii</td>
+          <td>Fezes de gato / carne crua / transplacentária</td>
+          <td>Gato (felídeos)</td>
+          <td>Assintomática / congênita grave</td>
+          <td>Evitar contato com fezes de gato, carne bem cozida</td>
+        </tr>
+        <tr>
+          <td><strong>Tricomoníase</strong></td>
+          <td>Trichomonas vaginalis</td>
+          <td>Contato sexual</td>
+          <td>Humano</td>
+          <td>Corrimento vaginal esverdeado</td>
+          <td>Preservativo, tratar o parceiro</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     QUIZ
+═══════════════════════════════════════ -->
+<section id="quiz-section">
+  <div class="quiz-inner">
+    <h2 class="section-title">Quiz de Revisão</h2>
+    <div class="divider"></div>
+    <p class="section-sub">Teste seus conhecimentos! Responda as questões e veja seu resultado no final.</p>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-bar-fill" id="progressBar"></div>
+    </div>
+
+    <div id="quizContainer"></div>
+    <div class="quiz-result" id="quizResult">
+      <p style="color:rgba(255,255,255,0.6); font-size:0.9rem">Sua pontuação</p>
+      <div class="result-score" id="resultScore"></div>
+      <p class="result-msg" id="resultMsg"></p>
+      <button class="btn-restart" onclick="restartQuiz()">🔄 Tentar Novamente</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Criado para estudos do <strong>3º Ano do Ensino Médio</strong> · Biologia · Protozooses 🌸</p>
+  <p style="margin-top:6px; font-size:0.78rem">Conteúdo baseado no currículo nacional de Biologia. Bons estudos! ✨</p>
+</footer>
+
+<script>
+// ── TAB SYSTEM ──
+function showTab(btn, panelId) {
+  const card = btn.closest('.disease-body');
+  card.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  card.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(panelId).classList.add('active');
+}
+
+// ── QUIZ DATA ──
+const questions = [
+  {
+    q: "Qual é o vetor (transmissor) da Leishmaniose?",
+    opts: ["Barbeiro (Triatoma infestans)", "Flebotomíneo (mosquito-palha)", "Mosquito Anopheles fêmea", "Aedes aegypti"],
+    ans: 1,
+    exp: "O flebotomíneo (Lutzomyia sp.), conhecido como mosquito-palha ou birigui, é o vetor da Leishmaniose."
+  },
+  {
+    q: "O Sinal de Romaña é um sintoma característico de qual doença?",
+    opts: ["Malária", "Toxoplasmose", "Doença de Chagas", "Amebíase"],
+    ans: 2,
+    exp: "O Sinal de Romaña (edema periorbitário unilateral) ocorre quando as fezes do barbeiro atingem os olhos, sendo típico da fase aguda da Doença de Chagas."
+  },
+  {
+    q: "Na Malária, onde ocorre a reprodução SEXUADA do Plasmodium?",
+    opts: ["Nos eritrócitos humanos", "No fígado humano", "No mosquito Anopheles", "Na saliva do vetor"],
+    ans: 2,
+    exp: "A reprodução sexuada (esporogonia) ocorre no mosquito Anopheles, que é por isso considerado o hospedeiro definitivo."
+  },
+  {
+    q: "A Toxoplasmose é mais perigosa em qual situação?",
+    opts: ["Crianças em idade escolar", "Gestantes e imunossuprimidos", "Idosos com hipertensão", "Adultos jovens saudáveis"],
+    ans: 1,
+    exp: "Em gestantes, o T. gondii pode cruzar a placenta causando toxoplasmose congênita (hidrocefalia, microcefalia, coriorretinite). Em imunossuprimidos, pode causar encefalite grave."
+  },
+  {
+    q: "Qual doença tem como hospedeiro definitivo o gato?",
+    opts: ["Leishmaniose", "Doença de Chagas", "Toxoplasmose", "Tricomoníase"],
+    ans: 2,
+    exp: "O gato (felídeo) é o hospedeiro definitivo do Toxoplasma gondii — é no intestino do gato que ocorre a reprodução sexuada e a formação de oocistos."
+  },
+  {
+    q: "Qual protozoose NÃO possui vetor biológico e é transmitida pela via fecal-oral?",
+    opts: ["Malária", "Leishmaniose", "Doença de Chagas", "Amebíase"],
+    ans: 3,
+    exp: "A Amebíase (Entamoeba histolytica) não possui vetor biológico. É transmitida pela ingestão de cistos presentes em água e alimentos contaminados com fezes humanas."
+  },
+  {
+    q: "O calazar é a forma grave de qual doença?",
+    opts: ["Giardíase", "Malária por P. falciparum", "Leishmaniose Visceral", "Toxoplasmose"],
+    ans: 2,
+    exp: "Calazar é o nome popular da Leishmaniose Visceral, causada principalmente por Leishmania chagasi no Brasil, afetando fígado, baço e medula óssea."
+  },
+  {
+    q: "Por que a Giardíase causa diarreia gordurosa (esteatorreia)?",
+    opts: ["Porque invade a parede intestinal e provoca sangramento", "Porque a Giardia tampona as vilosidades do intestino delgado, impedindo absorção de gorduras", "Porque produz toxinas que destroem o intestino grosso", "Porque se reproduz nos eritrócitos provocando anemia"],
+    ans: 1,
+    exp: "A Giardia lamblia adere às microvilosidades do duodeno/jejuno usando seu disco adesivo, impedindo mecanicamente a absorção de gorduras e vitaminas lipossolúveis."
+  },
+  {
+    q: "Qual é a principal forma de transmissão da Tricomoníase?",
+    opts: ["Picada de mosquito", "Ingestão de cistos em água", "Contato sexual", "Transfusão sanguínea"],
+    ans: 2,
+    exp: "A Tricomoníase é uma IST (Infecção Sexualmente Transmissível) causada por Trichomonas vaginalis, transmitida principalmente por contato sexual."
+  },
+  {
+    q: "Na Doença de Chagas, como o Trypanosoma cruzi entra no organismo humano?",
+    opts: ["Pela picada direta do barbeiro", "Pelas fezes do barbeiro esfregadas no local da picada", "Por alimentos contaminados com o parasita", "Pela inalação de formas infectantes"],
+    ans: 1,
+    exp: "O barbeiro defeca próximo ao local da picada. Ao coçar, o ser humano esfrega as fezes (com tripomastigotas metacíclicos) na ferida ou em mucosas, permitindo a entrada do parasita."
+  },
+  {
+    q: "Qual espécie de Plasmodium causa a forma mais GRAVE de malária?",
+    opts: ["Plasmodium vivax", "Plasmodium ovale", "Plasmodium malariae", "Plasmodium falciparum"],
+    ans: 3,
+    exp: "O P. falciparum causa a malária grave, podendo levar à malária cerebral, insuficiência renal aguda e morte. O P. vivax é o mais comum no Brasil, mas menos letal."
+  },
+  {
+    q: "Qual das seguintes medidas é específica para a prevenção da Leishmaniose?",
+    opts: ["Tratamento da água com cloro", "Uso de mosquiteiro de malha FINA (pois o flebotomíneo é menor)", "Preservativo nas relações sexuais", "Cozimento adequado da carne"],
+    ans: 1,
+    exp: "O flebotomíneo (mosquito-palha) é muito menor que o mosquito comum, por isso mosquiteiros de malha fina são essenciais. Mosquiteiros comuns não evitam sua passagem."
+  },
+  {
+    q: "Qual forma evolutiva do Plasmodium é inoculada pelo mosquito no ser humano?",
+    opts: ["Merozoíto", "Gametócito", "Esporozoíto", "Esquizonte"],
+    ans: 2,
+    exp: "O mosquito Anopheles inocula esporozoítos na picada. Eles migram ao fígado, onde se transformam em merozoítos e iniciam o ciclo eritrocítico."
+  },
+  {
+    q: "Qual é a característica mais marcante da Leishmania nos macrófagos humanos?",
+    opts: ["Se reproduz externamente às células", "Transforma-se em amastigota (sem flagelo) dentro dos macrófagos", "Produz esporos resistentes nos fagossomos", "Escapa dos macrófagos imediatamente após a infecção"],
+    ans: 1,
+    exp: "Dentro dos macrófagos, os promastigotas (com flagelo) transformam-se em amastigotas (sem flagelo) e se multiplicam, escapando da destruição pelo sistema imune."
+  },
+  {
+    q: "Melhoria das habitações, como reboco de paredes de pau a pique, é medida de prevenção de qual doença?",
+    opts: ["Malária", "Amebíase", "Doença de Chagas", "Toxoplasmose"],
+    ans: 2,
+    exp: "O barbeiro (vetor da Doença de Chagas) vive em frestas de paredes de pau a pique, madeira e telhas. O reboco elimina esses esconderijos, reduzindo a infestação domiciliar."
+  }
+];
+
+let answered = 0;
+let score = 0;
+let userAnswers = new Array(questions.length).fill(null);
+
+function buildQuiz() {
+  const container = document.getElementById('quizContainer');
+  container.innerHTML = '';
+  questions.forEach((q, i) => {
+    const div = document.createElement('div');
+    div.className = 'quiz-question';
+    div.id = 'q' + i;
+    div.innerHTML = `
+      <div class="q-num">Questão ${i + 1} de ${questions.length}</div>
+      <div class="q-text">${q.q}</div>
+      <div class="options">
+        ${q.opts.map((o, j) => `
+          <button class="option-btn" onclick="answer(${i}, ${j}, this)">${String.fromCharCode(65+j)}) ${o}</button>
+        `).join('')}
+      </div>
+      <div class="feedback" id="fb${i}"></div>
+    `;
+    container.appendChild(div);
+  });
+  updateProgress();
+}
+
+function answer(qIdx, optIdx, btn) {
+  if (userAnswers[qIdx] !== null) return; // already answered
+  userAnswers[qIdx] = optIdx;
+  answered++;
+
+  const q = questions[qIdx];
+  const qDiv = document.getElementById('q' + qIdx);
+  const btns = qDiv.querySelectorAll('.option-btn');
+  const fb = document.getElementById('fb' + qIdx);
+
+  btns.forEach(b => b.disabled = true);
+  btns[q.ans].classList.add('correct');
+
+  if (optIdx === q.ans) {
+    score++;
+    btn.classList.add('correct');
+    fb.textContent = '✅ Correto! ' + q.exp;
+    fb.className = 'feedback show correct-msg';
+  } else {
+    btn.classList.add('wrong');
+    fb.textContent = '❌ Incorreto. ' + q.exp;
+    fb.className = 'feedback show wrong-msg';
+  }
+
+  updateProgress();
+
+  if (answered === questions.length) {
+    setTimeout(showResult, 800);
+  }
+}
+
+function updateProgress() {
+  const pct = (answered / questions.length) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+
+function showResult() {
+  document.getElementById('quizContainer').style.display = 'none';
+  document.getElementById('progressBar').parentElement.style.display = 'none';
+  const res = document.getElementById('quizResult');
+  res.classList.add('show');
+  document.getElementById('resultScore').textContent = `${score}/${questions.length}`;
+  const pct = Math.round((score / questions.length) * 100);
+  let msg = '';
+  if (pct >= 90) msg = '🌸 Excelente! Você está muito bem preparada para a prova!';
+  else if (pct >= 70) msg = '💕 Muito bom! Revise os pontos que errou e você vai arrasar!';
+  else if (pct >= 50) msg = '💛 Boa tentativa! Vale rever as doenças que tiveram mais dúvidas.';
+  else msg = '📚 Continue estudando! Releia o conteúdo acima e tente novamente.';
+  document.getElementById('resultMsg').textContent = msg;
+}
+
+function restartQuiz() {
+  answered = 0;
+  score = 0;
+  userAnswers = new Array(questions.length).fill(null);
+  document.getElementById('quizContainer').style.display = 'block';
+  document.getElementById('progressBar').parentElement.style.display = 'block';
+  document.getElementById('quizResult').classList.remove('show');
+  buildQuiz();
+  document.getElementById('quiz-section').scrollIntoView({ behavior: 'smooth' });
+}
+
+// Init
+buildQuiz();
+
+// Scroll animation
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.style.animationPlayState = 'running';
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.disease-card').forEach(card => {
+  card.style.animationPlayState = 'paused';
+  observer.observe(card);
+});
+</script>
+</body>
+</html>
